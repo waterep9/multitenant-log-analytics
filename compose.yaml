@@ -1,0 +1,28 @@
+services:
+  log-api:
+    build: .
+    command: ["node", "--no-warnings", "src/server.js"]
+    ports:
+      - "8798:8798"
+    environment:
+      PORT: 8798
+      DATABASE_PATH: /app/data/logs.db
+      ADMIN_TOKEN: change-me-in-production
+    volumes:
+      - log_data:/app/data
+    restart: unless-stopped
+
+  aggregator:
+    build: .
+    command: ["node", "--no-warnings", "src/worker-process.js"]
+    environment:
+      DATABASE_PATH: /app/data/logs.db
+      WORKER_ID: aggregator-1
+    volumes:
+      - log_data:/app/data
+    depends_on:
+      - log-api
+    restart: unless-stopped
+
+volumes:
+  log_data:

@@ -1,0 +1,17 @@
+{
+  "name": "multitenant-log-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "支持多租户日志接入、异步聚合、告警规则和查询分析的可观测性平台。",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "worker": "node --no-warnings src/worker-process.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "test:load": "node --no-warnings test/load.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
